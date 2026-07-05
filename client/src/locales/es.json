@@ -1,0 +1,103 @@
+{
+  "appName": "CourseCompass",
+  "tagline": "Busca cualquier curso. Mira. Ponte a prueba. Aprende más rápido.",
+  "searchPlaceholder": "Busca un curso, ej. Python, C, Data Science...",
+  "searchButton": "Buscar",
+  "videoLanguageLabel": "Idioma del video",
+  "siteLanguageLabel": "Idioma del sitio",
+  "resultsFor": "Resultados para",
+  "takeQuiz": "Haz un cuestionario sobre este tema",
+  "quizTitle": "Cuestionario",
+  "submitAnswers": "Enviar respuestas",
+  "yourScore": "Tu puntuación",
+  "tryAgain": "Intentar de nuevo",
+  "backToResults": "Volver a los resultados",
+  "loadingVideos": "Buscando los mejores videos...",
+  "loadingQuiz": "Generando tu cuestionario...",
+  "errorFetching": "Algo salió mal. Inténtalo de nuevo.",
+  "noResults": "No se encontraron videos. Prueba otra búsqueda.",
+  "startSearching": "Busca un curso arriba para empezar.",
+  "correct": "¡Correcto!",
+  "incorrect": "Incorrecto.",
+  "watchOnYoutube": "Ver en YouTube",
+
+  "nav": {
+    "home": "Inicio",
+    "myCourses": "Mis cursos",
+    "bookmarks": "Guardados",
+    "progress": "Progreso",
+    "certificates": "Certificados",
+    "settings": "Ajustes",
+    "login": "Iniciar sesión",
+    "loginToSave": "Inicia sesión para guardar tu progreso"
+  },
+
+  "hero": {
+    "titleLine1": "Aprende Cualquier Cosa,",
+    "titleLine2": "Construye Cualquier Cosa"
+  },
+
+  "home": {
+    "continueLearning": "Continuar aprendiendo",
+    "streakTitle": "Racha de {{count}} días",
+    "streakSubtitle": "¡Haz un cuestionario hoy para mantenerla!"
+  },
+
+  "auth": {
+    "loginTitle": "Bienvenido de nuevo",
+    "registerTitle": "Crea tu cuenta",
+    "name": "Nombre",
+    "email": "Correo electrónico",
+    "password": "Contraseña",
+    "loginButton": "Iniciar sesión",
+    "registerButton": "Crear cuenta",
+    "loggingIn": "Iniciando sesión...",
+    "creatingAccount": "Creando cuenta...",
+    "noAccount": "¿No tienes una cuenta?",
+    "haveAccount": "¿Ya tienes una cuenta?",
+    "registerLink": "Regístrate",
+    "loginLink": "Iniciar sesión"
+  },
+
+  "quiz": {
+    "guestNotice": "Inicia sesión para guardar tu puntuación, ganar puntos y desbloquear certificados.",
+    "pointsEarned": "puntos ganados",
+    "certificateUnlocked": "¡Certificado desbloqueado!"
+  },
+
+  "myCourses": {
+    "empty": "Aún no has comenzado ningún curso. Busca un tema y haz un cuestionario.",
+    "bestScore": "Mejor puntuación",
+    "attempts": "Intentos",
+    "retakeQuiz": "Repetir cuestionario"
+  },
+
+  "bookmarksPage": {
+    "empty": "Aún no hay videos guardados.",
+    "remove": "Quitar guardado"
+  },
+
+  "progressPage": {
+    "dayStreak": "Racha de días",
+    "totalPoints": "Puntos totales",
+    "coursesStarted": "Cursos iniciados",
+    "scoresByTopic": "Mejores puntuaciones por tema",
+    "empty": "Haz un cuestionario para comenzar a ver tu progreso."
+  },
+
+  "certificatesPage": {
+    "empty": "Obtén 80% o más en un cuestionario para desbloquear tu primer certificado.",
+    "certifies": "Esto certifica que",
+    "completed": "ha completado con éxito un curso de",
+    "withScore": "con una puntuación de {{score}}%",
+    "download": "Descargar como PDF"
+  },
+
+  "settingsPage": {
+    "appearance": "Apariencia",
+    "theme": "Tema",
+    "switchToDark": "Cambiar a modo oscuro",
+    "switchToLight": "Cambiar a modo claro",
+    "account": "Cuenta"
+  }
+}

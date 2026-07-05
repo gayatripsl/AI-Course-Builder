@@ -1,0 +1,61 @@
+import { useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
+import { useTranslation } from "react-i18next";
+import { useAuth } from "../context/AuthContext";
+
+export default function Login() {
+  const { t } = useTranslation();
+  const { login } = useAuth();
+  const navigate = useNavigate();
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [error, setError] = useState(null);
+  const [loading, setLoading] = useState(false);
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    setError(null);
+    setLoading(true);
+    try {
+      await login(email, password);
+      navigate("/");
+    } catch (err) {
+      setError(err.response?.data?.error || t("errorFetching"));
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  return (
+    <div className="auth-card">
+      <h2>{t("auth.loginTitle")}</h2>
+      <form onSubmit={handleSubmit} className="auth-form">
+        <label>
+          {t("auth.email")}
+          <input
+            type="email"
+            required
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+          />
+        </label>
+        <label>
+          {t("auth.password")}
+          <input
+            type="password"
+            required
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+          />
+        </label>
+        {error && <p className="auth-error">{error}</p>}
+        <button type="submit" disabled={loading}>
+          {loading ? t("auth.loggingIn") : t("auth.loginButton")}
+        </button>
+      </form>
+      <p className="auth-switch">
+        {t("auth.noAccount")} <Link to="/register">{t("auth.registerLink")}</Link>
+      </p>
+    </div>
+  );
+}
