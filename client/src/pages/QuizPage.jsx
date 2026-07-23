@@ -9,11 +9,17 @@ import RemediationAgent from "../components/RemediationAgent";
 const SECONDS_PER_QUESTION = { easy: 30, medium: 40, hard: 50 };
 const QUESTION_COUNT_OPTIONS = [5, 10, 15];
 const DIFFICULTY_OPTIONS = ["easy", "medium", "hard"];
+const QUIZ_LANGUAGES = [
+  { code: "en", label: "English" },
+  { code: "hi", label: "Hindi" },
+  { code: "te", label: "Telugu" },
+  { code: "es", label: "Spanish" },
+];
 
 export default function QuizPage() {
   const { t } = useTranslation();
   const navigate = useNavigate();
-  const [searchParams] = useSearchParams();
+  const [searchParams, setSearchParams] = useSearchParams();
   const topic = searchParams.get("topic") || "";
   const language = searchParams.get("language") || "en";
   const { user, refreshUserStats } = useAuth();
@@ -193,6 +199,24 @@ export default function QuizPage() {
 
       {phase === "setup" && (
         <div className="quiz-setup">
+          <div className="quiz-setup-group">
+            <p className="quiz-setup-label">{t("videoLanguageLabel")}</p>
+            <div className="quiz-setup-options">
+              {QUIZ_LANGUAGES.map((lang) => (
+                <button
+                  key={lang.code}
+                  type="button"
+                  className={`quiz-setup-chip${language === lang.code ? " active" : ""}`}
+                  onClick={() =>
+                    setSearchParams({ topic, language: lang.code })
+                  }
+                >
+                  {lang.label}
+                </button>
+              ))}
+            </div>
+          </div>
+
           <div className="quiz-setup-group">
             <p className="quiz-setup-label">{t("quiz.difficultyLabel")}</p>
             <div className="quiz-setup-options">
