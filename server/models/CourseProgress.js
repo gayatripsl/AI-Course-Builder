@@ -11,6 +11,20 @@ const courseProgressSchema = new mongoose.Schema(
     lastScorePercent: { type: Number, default: 0 },
     certificateEarned: { type: Boolean, default: false },
     lastActivity: { type: Date, default: Date.now },
+
+    // Tracks weak concepts identified by the remediation agent within this
+    // topic, e.g. { concept: "recursion", attempts: 2, mastered: true }
+    remediations: {
+      type: [
+        {
+          concept: { type: String, required: true },
+          attempts: { type: Number, default: 0 },
+          mastered: { type: Boolean, default: false },
+          lastAttemptAt: { type: Date, default: Date.now },
+        },
+      ],
+      default: [],
+    },
   },
   { timestamps: true }
 );

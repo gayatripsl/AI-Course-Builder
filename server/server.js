@@ -7,6 +7,7 @@ import quizRouter from "./routes/quiz.js";
 import authRouter from "./routes/auth.js";
 import bookmarksRouter from "./routes/bookmarks.js";
 import progressRouter from "./routes/progress.js";
+import agentRouter from "./routes/agent.js";
 
 dotenv.config();
 
@@ -33,6 +34,7 @@ app.use("/api/quiz", quizRouter);
 app.use("/api/auth", authRouter);
 app.use("/api/bookmarks", bookmarksRouter);
 app.use("/api/progress", progressRouter);
+app.use("/api/agent", agentRouter);
 
 app.listen(PORT, () => {
   console.log(`Server running on http://localhost:${PORT}`);

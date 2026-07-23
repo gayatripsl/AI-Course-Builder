@@ -26,9 +26,7 @@ export default function MyCourses() {
     <div>
       <h2 className="page-title">{t("nav.myCourses")}</h2>
       <div className="course-list">
-        {courses.map((c, i) => {
-          const gradientClass = ["gradient-green", "gradient-purple", "gradient-amber"][i % 3];
-          return (
+        {courses.map((c) => (
           <div className="course-row" key={c._id}>
             <div className="course-row-main">
               <div className="course-row-title">
@@ -37,7 +35,7 @@ export default function MyCourses() {
               </div>
               <div className="progress-track">
                 <div
-                  className={`progress-fill animated ${gradientClass}`}
+                  className="progress-fill"
                   style={{ width: `${c.bestScorePercent}%` }}
                 />
               </div>
@@ -55,8 +53,7 @@ export default function MyCourses() {
               {t("myCourses.retakeQuiz")}
             </button>
           </div>
-          );
-        })}
+        ))}
       </div>
     </div>
   );

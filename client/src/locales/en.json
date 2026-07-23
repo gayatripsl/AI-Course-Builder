@@ -62,7 +62,40 @@
   "quiz": {
     "guestNotice": "Log in to save your score, earn points, and unlock certificates.",
     "pointsEarned": "points earned",
-    "certificateUnlocked": "Certificate unlocked!"
+    "certificateUnlocked": "Certificate unlocked!",
+    "difficultyLabel": "Difficulty",
+    "easy": "Easy",
+    "medium": "Medium",
+    "hard": "Hard",
+    "numQuestionsLabel": "Number of questions",
+    "quizLanguageLabel": "Quiz language",
+    "startQuiz": "Start Quiz",
+    "timeLeft": "Time left",
+    "answered": "answered",
+    "answerAllWarning": "Please answer all questions before submitting.",
+    "newQuiz": "New Quiz",
+    "retry": "Retry",
+    "timeUp": "Time's up! Submitting your answers...",
+    "submitting": "Submitting..."
+  },
+
+  "agent": {
+    "suggestionTitle": "Want help closing the gaps?",
+    "suggestionBody": "I noticed a few misses — I can find the exact concept you're stuck on and get you a focused video + check-up quiz.",
+    "helpMeImprove": "Help me improve",
+    "perfectScore": "Perfect score! No gaps to fix here.",
+    "analyzing": "Learning agent is working...",
+    "diagnosisLabel": "Weak concept",
+    "recommendedVideo": "Recommended video",
+    "checkupQuizTitle": "Quick check-up",
+    "submitCheckup": "Submit check-up",
+    "masteredTitle": "Concept mastered!",
+    "masteredBody": "Nice work — you've got this one down.",
+    "notMasteredRetry": "Still a bit shaky here — let's try another angle.",
+    "stuckTitle": "Let's come back to this one",
+    "stuckBody": "This concept needs more practice than a quick quiz can give. Here's a video to study at your own pace.",
+    "attempt": "Attempt",
+    "close": "Close"
   },
 
   "myCourses": {
