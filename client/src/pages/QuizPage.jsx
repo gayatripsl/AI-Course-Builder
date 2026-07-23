@@ -9,26 +9,19 @@ import RemediationAgent from "../components/RemediationAgent";
 const SECONDS_PER_QUESTION = { easy: 30, medium: 40, hard: 50 };
 const QUESTION_COUNT_OPTIONS = [5, 10, 15];
 const DIFFICULTY_OPTIONS = ["easy", "medium", "hard"];
-const QUIZ_LANGUAGES = [
-  { code: "en", label: "English" },
-  { code: "hi", label: "Hindi" },
-  { code: "te", label: "Telugu" },
-  { code: "es", label: "Spanish" },
-];
 
 export default function QuizPage() {
   const { t } = useTranslation();
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
   const topic = searchParams.get("topic") || "";
-  const videoLanguage = searchParams.get("language") || "en"; // from the video search, used only for the agent's video recommendations
+  const language = searchParams.get("language") || "en";
   const { user, refreshUserStats } = useAuth();
 
   // phase: setup -> loading -> active -> submitted (or 'error' at any point during fetch)
   const [phase, setPhase] = useState("setup");
   const [difficulty, setDifficulty] = useState("medium");
   const [numQuestions, setNumQuestions] = useState(5);
-  const [quizLanguage, setQuizLanguage] = useState("en"); // independent of videoLanguage
 
   const [questions, setQuestions] = useState(null);
   const [answers, setAnswers] = useState({});
@@ -52,7 +45,7 @@ export default function QuizPage() {
     setAttemptedSubmit(false);
     setShowAgent(false);
     setError(null);
-  }, [topic, videoLanguage]);
+  }, [topic, language]);
 
   const fetchQuiz = () => {
     setPhase("loading");
@@ -63,7 +56,7 @@ export default function QuizPage() {
     autoSubmitRef.current = false;
 
     api
-      .post("/api/quiz", { topic, language: quizLanguage, numQuestions, difficulty })
+      .post("/api/quiz", { topic, language, numQuestions, difficulty })
       .then((res) => {
         const fetchedQuestions = res.data.questions;
         if (!Array.isArray(fetchedQuestions) || fetchedQuestions.length === 0) {
@@ -232,22 +225,6 @@ export default function QuizPage() {
             </div>
           </div>
 
-          <div className="quiz-setup-group">
-            <p className="quiz-setup-label">{t("quiz.quizLanguageLabel")}</p>
-            <div className="quiz-setup-options">
-              {QUIZ_LANGUAGES.map((lang) => (
-                <button
-                  key={lang.code}
-                  type="button"
-                  className={`quiz-setup-chip${quizLanguage === lang.code ? " active" : ""}`}
-                  onClick={() => setQuizLanguage(lang.code)}
-                >
-                  {lang.label}
-                </button>
-              ))}
-            </div>
-          </div>
-
           <button className="quiz-submit" type="button" onClick={fetchQuiz}>
             {t("quiz.startQuiz")}
           </button>
@@ -388,8 +365,7 @@ export default function QuizPage() {
             <RemediationAgent
               key={topic}
               topic={topic}
-              language={quizLanguage}
-              videoLanguage={videoLanguage}
+              language={language}
               initialWrongQuestions={wrongQuestions}
               onClose={() => setShowAgent(false)}
             />

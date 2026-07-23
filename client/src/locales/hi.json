@@ -20,7 +20,6 @@
   "correct": "सही!",
   "incorrect": "गलत।",
   "watchOnYoutube": "YouTube पर देखें",
-
   "nav": {
     "home": "होम",
     "myCourses": "मेरे कोर्स",
@@ -31,18 +30,23 @@
     "login": "लॉग इन",
     "loginToSave": "प्रगति सहेजने के लिए लॉग इन करें"
   },
-
   "hero": {
     "titleLine1": "कुछ भी सीखें,",
     "titleLine2": "कुछ भी बनाएं"
   },
-
   "home": {
     "continueLearning": "सीखना जारी रखें",
     "streakTitle": "{{count}}-दिन की स्ट्रीक",
-    "streakSubtitle": "इसे जारी रखने के लिए आज एक क्विज़ लें!"
+    "streakSubtitle": "इसे जारी रखने के लिए आज एक क्विज़ लें!",
+    "features": {
+      "curatedTitle": "क्यूरेटेड वीडियो",
+      "curatedBody": "आपकी भाषा में, किसी भी विषय के लिए चुने हुए YouTube पाठ।",
+      "quizTitle": "AI-जनित क्विज़",
+      "quizBody": "आपने जो सीखा उसे जांचने के लिए Gemini से तुरंत क्विज़।",
+      "agentTitle": "एजेंटिक सुधार",
+      "agentBody": "कहीं अटक गए? लर्निंग एजेंट कमी ढूंढकर उसे ठीक करता है।"
+    }
   },
-
   "auth": {
     "loginTitle": "वापसी पर स्वागत है",
     "registerTitle": "अपना खाता बनाएं",
@@ -58,25 +62,21 @@
     "registerLink": "साइन अप करें",
     "loginLink": "लॉग इन करें"
   },
-
   "quiz": {
     "guestNotice": "अपना स्कोर सहेजने, अंक कमाने और प्रमाणपत्र अनलॉक करने के लिए लॉग इन करें।",
     "pointsEarned": "अंक प्राप्त हुए",
     "certificateUnlocked": "प्रमाणपत्र अनलॉक हुआ!"
   },
-
   "myCourses": {
     "empty": "आपने अभी तक कोई कोर्स शुरू नहीं किया है। एक विषय खोजें और क्विज़ लें।",
     "bestScore": "सर्वश्रेष्ठ स्कोर",
     "attempts": "प्रयास",
     "retakeQuiz": "फिर से क्विज़ लें"
   },
-
   "bookmarksPage": {
     "empty": "अभी तक कोई सहेजा गया वीडियो नहीं है।",
     "remove": "बुकमार्क हटाएं"
   },
-
   "progressPage": {
     "dayStreak": "दिन की स्ट्रीक",
     "totalPoints": "कुल अंक",
@@ -84,7 +84,6 @@
     "scoresByTopic": "विषय अनुसार सर्वश्रेष्ठ स्कोर",
     "empty": "प्रगति ट्रैक करने के लिए एक क्विज़ लें।"
   },
-
   "certificatesPage": {
     "empty": "पहला प्रमाणपत्र अनलॉक करने के लिए क्विज़ में 80% या अधिक स्कोर करें।",
     "certifies": "यह प्रमाणित करता है कि",
@@ -92,7 +91,6 @@
     "withScore": "{{score}}% स्कोर के साथ",
     "download": "PDF के रूप में डाउनलोड करें"
   },
-
   "settingsPage": {
     "appearance": "थीम",
     "theme": "थीम",

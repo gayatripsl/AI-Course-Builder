@@ -8,13 +8,7 @@ const MAX_LOOPS = 3;
 // A single wrong-question record the agent needs from the parent quiz:
 // { question, options, correctIndex, userAnswerIndex, explanation }
 
-export default function RemediationAgent({
-  topic,
-  language,
-  videoLanguage,
-  initialWrongQuestions,
-  onClose,
-}) {
+export default function RemediationAgent({ topic, language, initialWrongQuestions, onClose }) {
   const { t } = useTranslation();
 
   const [phase, setPhase] = useState("loading"); // loading | trace | ready | submitted | mastered | stuck | error
@@ -43,7 +37,6 @@ export default function RemediationAgent({
       .post("/api/agent/remediate", {
         topic,
         language,
-        videoLanguage: videoLanguage || language,
         wrongQuestions,
         priorConcepts: priorConceptsSoFar,
       })

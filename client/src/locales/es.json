@@ -20,7 +20,6 @@
   "correct": "¡Correcto!",
   "incorrect": "Incorrecto.",
   "watchOnYoutube": "Ver en YouTube",
-
   "nav": {
     "home": "Inicio",
     "myCourses": "Mis cursos",
@@ -31,18 +30,23 @@
     "login": "Iniciar sesión",
     "loginToSave": "Inicia sesión para guardar tu progreso"
   },
-
   "hero": {
     "titleLine1": "Aprende Cualquier Cosa,",
     "titleLine2": "Construye Cualquier Cosa"
   },
-
   "home": {
     "continueLearning": "Continuar aprendiendo",
     "streakTitle": "Racha de {{count}} días",
-    "streakSubtitle": "¡Haz un cuestionario hoy para mantenerla!"
+    "streakSubtitle": "¡Haz un cuestionario hoy para mantenerla!",
+    "features": {
+      "curatedTitle": "Videos seleccionados",
+      "curatedBody": "Lecciones de YouTube elegidas a mano para cualquier tema, en tu idioma.",
+      "quizTitle": "Cuestionarios generados por IA",
+      "quizBody": "Cuestionarios instantáneos de Gemini para comprobar lo aprendido.",
+      "agentTitle": "Corrección agencial",
+      "agentBody": "¿Atascado? El agente de aprendizaje encuentra el vacío y lo soluciona."
+    }
   },
-
   "auth": {
     "loginTitle": "Bienvenido de nuevo",
     "registerTitle": "Crea tu cuenta",
@@ -58,25 +62,21 @@
     "registerLink": "Regístrate",
     "loginLink": "Iniciar sesión"
   },
-
   "quiz": {
     "guestNotice": "Inicia sesión para guardar tu puntuación, ganar puntos y desbloquear certificados.",
     "pointsEarned": "puntos ganados",
     "certificateUnlocked": "¡Certificado desbloqueado!"
   },
-
   "myCourses": {
     "empty": "Aún no has comenzado ningún curso. Busca un tema y haz un cuestionario.",
     "bestScore": "Mejor puntuación",
     "attempts": "Intentos",
     "retakeQuiz": "Repetir cuestionario"
   },
-
   "bookmarksPage": {
     "empty": "Aún no hay videos guardados.",
     "remove": "Quitar guardado"
   },
-
   "progressPage": {
     "dayStreak": "Racha de días",
     "totalPoints": "Puntos totales",
@@ -84,7 +84,6 @@
     "scoresByTopic": "Mejores puntuaciones por tema",
     "empty": "Haz un cuestionario para comenzar a ver tu progreso."
   },
-
   "certificatesPage": {
     "empty": "Obtén 80% o más en un cuestionario para desbloquear tu primer certificado.",
     "certifies": "Esto certifica que",
@@ -92,7 +91,6 @@
     "withScore": "con una puntuación de {{score}}%",
     "download": "Descargar como PDF"
   },
-
   "settingsPage": {
     "appearance": "Apariencia",
     "theme": "Tema",

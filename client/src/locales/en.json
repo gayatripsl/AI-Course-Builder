@@ -20,7 +20,6 @@
   "correct": "Correct!",
   "incorrect": "Incorrect.",
   "watchOnYoutube": "Watch on YouTube",
-
   "nav": {
     "home": "Home",
     "myCourses": "My Courses",
@@ -31,18 +30,23 @@
     "login": "Log in",
     "loginToSave": "Log in to save progress"
   },
-
   "hero": {
     "titleLine1": "Learn Anything,",
     "titleLine2": "Build Anything"
   },
-
   "home": {
     "continueLearning": "Continue Learning",
     "streakTitle": "{{count}}-day streak",
-    "streakSubtitle": "Take a quiz today to keep it going!"
+    "streakSubtitle": "Take a quiz today to keep it going!",
+    "features": {
+      "curatedTitle": "Curated videos",
+      "curatedBody": "Hand-picked YouTube lessons for any topic, in your language.",
+      "quizTitle": "AI-generated quizzes",
+      "quizBody": "Instant quizzes from Gemini to check what you've learned.",
+      "agentTitle": "Agentic remediation",
+      "agentBody": "Stuck on something? The learning agent finds the gap and fixes it."
+    }
   },
-
   "auth": {
     "loginTitle": "Welcome back",
     "registerTitle": "Create your account",
@@ -58,7 +62,6 @@
     "registerLink": "Sign up",
     "loginLink": "Log in"
   },
-
   "quiz": {
     "guestNotice": "Log in to save your score, earn points, and unlock certificates.",
     "pointsEarned": "points earned",
@@ -68,7 +71,6 @@
     "medium": "Medium",
     "hard": "Hard",
     "numQuestionsLabel": "Number of questions",
-    "quizLanguageLabel": "Quiz language",
     "startQuiz": "Start Quiz",
     "timeLeft": "Time left",
     "answered": "answered",
@@ -78,7 +80,6 @@
     "timeUp": "Time's up! Submitting your answers...",
     "submitting": "Submitting..."
   },
-
   "agent": {
     "suggestionTitle": "Want help closing the gaps?",
     "suggestionBody": "I noticed a few misses — I can find the exact concept you're stuck on and get you a focused video + check-up quiz.",
@@ -97,19 +98,16 @@
     "attempt": "Attempt",
     "close": "Close"
   },
-
   "myCourses": {
     "empty": "You haven't started any courses yet. Search a topic and take a quiz to get started.",
     "bestScore": "Best score",
     "attempts": "Attempts",
     "retakeQuiz": "Retake quiz"
   },
-
   "bookmarksPage": {
     "empty": "No saved videos yet. Bookmark videos from search results to see them here.",
     "remove": "Remove bookmark"
   },
-
   "progressPage": {
     "dayStreak": "Day streak",
     "totalPoints": "Total points",
@@ -117,7 +115,6 @@
     "scoresByTopic": "Best scores by topic",
     "empty": "Take a quiz to start tracking your progress."
   },
-
   "certificatesPage": {
     "empty": "Score 80% or higher on a quiz to unlock your first certificate.",
     "certifies": "This certifies that",
@@ -125,7 +122,6 @@
     "withScore": "with a score of {{score}}%",
     "download": "Download as PDF"
   },
-
   "settingsPage": {
     "appearance": "Appearance",
     "theme": "Theme",
