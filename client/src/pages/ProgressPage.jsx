@@ -33,25 +33,31 @@ export default function ProgressPage() {
 
   return (
     <div>
-      <h2 className="page-title">{t("nav.progress")}</h2>
+      <h2 className="page-title fade-in">{t("nav.progress")}</h2>
 
       <div className="stat-cards">
-        <div className="stat-card">
-          <Flame size={20} />
+        <div className="stat-card hover-lift fade-in-1">
+          <span className="stat-card-icon" style={{ background: "var(--cat-4-soft)", color: "var(--cat-4)" }}>
+            <Flame size={20} />
+          </span>
           <div>
             <div className="stat-number">{data?.streakCount || 0}</div>
             <div className="stat-label">{t("progressPage.dayStreak")}</div>
           </div>
         </div>
-        <div className="stat-card">
-          <Star size={20} />
+        <div className="stat-card hover-lift fade-in-2">
+          <span className="stat-card-icon" style={{ background: "var(--cat-2-soft)", color: "var(--cat-2)" }}>
+            <Star size={20} />
+          </span>
           <div>
             <div className="stat-number">{data?.points || 0}</div>
             <div className="stat-label">{t("progressPage.totalPoints")}</div>
           </div>
         </div>
-        <div className="stat-card">
-          <BookOpen size={20} />
+        <div className="stat-card hover-lift fade-in-3">
+          <span className="stat-card-icon" style={{ background: "var(--cat-3-soft)", color: "var(--cat-3)" }}>
+            <BookOpen size={20} />
+          </span>
           <div>
             <div className="stat-number">{data?.courses?.length || 0}</div>
             <div className="stat-label">{t("progressPage.coursesStarted")}</div>
@@ -60,7 +66,7 @@ export default function ProgressPage() {
       </div>
 
       {chartData.length > 0 ? (
-        <div className="panel">
+        <div className="panel hover-lift">
           <h3 style={{ marginBottom: 16 }}>{t("progressPage.scoresByTopic")}</h3>
           <ResponsiveContainer width="100%" height={280}>
             <BarChart data={chartData}>

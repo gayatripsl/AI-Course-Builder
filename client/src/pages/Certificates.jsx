@@ -41,7 +41,7 @@ export default function Certificates() {
 
   return (
     <div>
-      <h2 className="page-title">{t("nav.certificates")}</h2>
+      <h2 className="page-title fade-in">{t("nav.certificates")}</h2>
 
       <div className="certificate-list">
         {courses.map((c) => (

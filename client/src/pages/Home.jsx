@@ -7,6 +7,7 @@ import {
 } from "lucide-react";
 import { useAuth } from "../context/AuthContext";
 import api from "../lib/api";
+import StreakCalendar from "../components/StreakCalendar";
 
 const POPULAR_TOPICS = [
   { label: "Python", icon: Terminal, color: "cat-1" },
@@ -118,12 +119,20 @@ export default function Home() {
 
       {user && (
         <section className="panel streak-panel hover-lift">
-          <div className="streak-icon">
-            <Flame size={22} />
-          </div>
-          <div>
-            <strong>{t("home.streakTitle", { count: user.streakCount || 0 })}</strong>
-            <p>{t("home.streakSubtitle")}</p>
+          <div style={{ flex: 1 }}>
+            <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
+              <div className="streak-icon">
+                <Flame size={22} />
+              </div>
+              <div>
+                <strong>{t("home.streakTitle", { count: user.streakCount || 0 })}</strong>
+                <p>{t("home.streakSubtitle")}</p>
+              </div>
+            </div>
+            <StreakCalendar
+              streakCount={user.streakCount || 0}
+              lastActivityDate={user.lastActivityDate}
+            />
           </div>
         </section>
       )}

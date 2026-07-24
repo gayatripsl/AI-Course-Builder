@@ -45,14 +45,7 @@ const MASTERY_THRESHOLD = 0.7; // 70%+ on the follow-up quiz counts as mastered
  * Each step is returned in `steps` so the UI can show the agent's reasoning trace.
  */
 router.post("/remediate", async (req, res) => {
-  const {
-    topic,
-    language = "en",
-    videoLanguage,
-    wrongQuestions = [],
-    priorConcepts = [],
-  } = req.body;
-  const effectiveVideoLanguage = videoLanguage || language;
+  const { topic, language = "en", wrongQuestions = [], priorConcepts = [] } = req.body;
 
   if (!topic || topic.trim() === "") {
     return res.status(400).json({ error: "A 'topic' field is required." });
@@ -109,7 +102,7 @@ Respond with ONLY valid JSON (no markdown fences, no extra text) in exactly this
 
     // ---- STEP 3: ACT (tool call #1 - YouTube search, agent-chosen query) ----
     steps.push(`Searching YouTube for: "${diagnosis.youtubeSearchPhrase}"`);
-    const videos = await searchYouTube(diagnosis.youtubeSearchPhrase, effectiveVideoLanguage, 3);
+    const videos = await searchYouTube(diagnosis.youtubeSearchPhrase, language, 3);
     const video = videos[0] || null;
     if (video) {
       steps.push(`Found a video: "${video.title}" by ${video.channelTitle}.`);

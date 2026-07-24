@@ -129,7 +129,11 @@ export default function QuizPage() {
       });
       setPointsEarned(score * 10);
       setCertificateEarned(res.data.certificateEarned);
-      refreshUserStats({ points: res.data.points, streakCount: res.data.streakCount });
+      refreshUserStats({
+        points: res.data.points,
+        streakCount: res.data.streakCount,
+        lastActivityDate: res.data.lastActivityDate,
+      });
     } catch {
       // Non-fatal: quiz result just won't be saved this time
     } finally {

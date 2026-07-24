@@ -93,6 +93,7 @@ router.post("/submit-quiz", async (req, res) => {
       course,
       points: user.points,
       streakCount: user.streakCount,
+      lastActivityDate: user.lastActivityDate,
       certificateEarned: course.certificateEarned,
     });
   } catch (error) {

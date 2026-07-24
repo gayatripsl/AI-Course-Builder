@@ -19,7 +19,7 @@ async function callGemini(prompt) {
   }
 
   const response = await axios.post(
-    `https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent?key=${apiKey}`,
+    `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${apiKey}`,
     { contents: [{ parts: [{ text: prompt }] }] },
     { timeout: REQUEST_TIMEOUT_MS }
   );

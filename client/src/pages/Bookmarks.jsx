@@ -31,10 +31,10 @@ export default function Bookmarks() {
 
   return (
     <div>
-      <h2 className="page-title">{t("nav.bookmarks")}</h2>
+      <h2 className="page-title fade-in">{t("nav.bookmarks")}</h2>
       <div className="video-grid">
         {bookmarks.map((video) => (
-          <div className="video-card" key={video.videoId}>
+          <div className="video-card hover-lift" key={video.videoId}>
             <div className="video-thumb-wrap">
               <img src={video.thumbnail} alt={video.title} />
               <button

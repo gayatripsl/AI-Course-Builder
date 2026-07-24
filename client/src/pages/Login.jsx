@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
+import { GraduationCap } from "lucide-react";
 import { useAuth } from "../context/AuthContext";
 
 export default function Login() {
@@ -27,7 +28,10 @@ export default function Login() {
   };
 
   return (
-    <div className="auth-card">
+    <div className="auth-card fade-in">
+      <div className="auth-icon-badge">
+        <GraduationCap size={22} />
+      </div>
       <h2>{t("auth.loginTitle")}</h2>
       <form onSubmit={handleSubmit} className="auth-form">
         <label>

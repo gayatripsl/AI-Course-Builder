@@ -16,6 +16,7 @@ function toPublicUser(user) {
     email: user.email,
     points: user.points,
     streakCount: user.streakCount,
+    lastActivityDate: user.lastActivityDate,
   };
 }
 

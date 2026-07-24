@@ -16,10 +16,10 @@ export default function Settings() {
 
   return (
     <div>
-      <h2 className="page-title">{t("nav.settings")}</h2>
+      <h2 className="page-title fade-in">{t("nav.settings")}</h2>
 
-      <div className="panel">
-        <h3>{t("settingsPage.appearance")}</h3>
+      <div className="panel hover-lift fade-in-1">
+        <h3 style={{ marginBottom: 14 }}>{t("settingsPage.appearance")}</h3>
         <div className="settings-row">
           <span>{t("settingsPage.theme")}</span>
           <button className="quiz-submit small" onClick={toggleTheme}>
@@ -39,9 +39,9 @@ export default function Settings() {
       </div>
 
       {user && (
-        <div className="panel">
-          <h3>{t("settingsPage.account")}</h3>
-          <p>{user.name} · {user.email}</p>
+        <div className="panel hover-lift fade-in-2">
+          <h3 style={{ marginBottom: 14 }}>{t("settingsPage.account")}</h3>
+          <p style={{ color: "var(--text-muted)", fontSize: 13.5 }}>{user.name} · {user.email}</p>
         </div>
       )}
     </div>
