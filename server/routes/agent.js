@@ -227,7 +227,7 @@ ${avoidList}`;
       userPrompt,
       tools: AGENT_TOOLS,
       executors,
-      maxSteps: 6,
+      maxSteps: 8,
     });
 
     // Turn the model's own tool-call trace into human-readable steps for the UI.

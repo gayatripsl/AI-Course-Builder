@@ -22,7 +22,9 @@ const MODEL = "llama-3.3-70b-versatile";
 function getApiKey() {
   const apiKey = process.env.GROQ_API_KEY;
   if (!apiKey) {
-    throw new Error("GROQ_API_KEY is not set on the server. Add it to your .env file.");
+    throw new Error(
+      "GROQ_API_KEY is not set on the server. Add it to your .env file.",
+    );
   }
   return apiKey;
 }
@@ -43,12 +45,17 @@ async function callLLM(prompt, { jsonMode = false } = {}) {
         ...(jsonMode ? { response_format: { type: "json_object" } } : {}),
       },
       {
-        headers: { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json" },
+        headers: {
+          Authorization: `Bearer ${apiKey}`,
+          "Content-Type": "application/json",
+        },
         timeout: REQUEST_TIMEOUT_MS,
-      }
+      },
     );
   } catch (err) {
-    throw new Error(`Groq API error: ${err.response?.data?.error?.message || err.message}`);
+    throw new Error(
+      `Groq API error: ${err.response?.data?.error?.message || err.message}`,
+    );
   }
 
   const text = response.data?.choices?.[0]?.message?.content;
@@ -79,7 +86,11 @@ export async function callGeminiJSON(prompt) {
  * and retries once with a follow-up prompt if the first attempt is
  * malformed or incomplete (missing fields, wrong option count, etc).
  */
-export async function callGeminiJSONWithRetry(prompt, validate, maxAttempts = 2) {
+export async function callGeminiJSONWithRetry(
+  prompt,
+  validate,
+  maxAttempts = 2,
+) {
   let lastError;
   for (let attempt = 1; attempt <= maxAttempts; attempt++) {
     try {
@@ -138,8 +149,15 @@ export async function runAgentToolLoop({
   }));
 
   const trace = [];
+  const calledSignatures = new Set();
 
   for (let step = 0; step < maxSteps; step++) {
+    // On the final allowed step, stop offering tools entirely so the model
+    // is forced to produce its final text answer instead of requesting
+    // another tool call it won't get to use. This is what actually
+    // prevents "exceeded max reasoning steps" when a model over-calls tools.
+    const isLastStep = step === maxSteps - 1;
+
     let response;
     try {
       response = await axios.post(
@@ -147,27 +165,36 @@ export async function runAgentToolLoop({
         {
           model: MODEL,
           messages,
-          tools: openAiTools.length ? openAiTools : undefined,
-          tool_choice: openAiTools.length ? "auto" : undefined,
+          ...(isLastStep
+            ? {}
+            : {
+                tools: openAiTools.length ? openAiTools : undefined,
+                tool_choice: openAiTools.length ? "auto" : undefined,
+              }),
         },
         {
-          headers: { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json" },
+          headers: {
+            Authorization: `Bearer ${apiKey}`,
+            "Content-Type": "application/json",
+          },
           timeout: REQUEST_TIMEOUT_MS,
-        }
+        },
       );
     } catch (err) {
       throw new Error(
-        `Groq tool-call request failed: ${err.response?.data?.error?.message || err.message}`
+        `Groq tool-call request failed: ${err.response?.data?.error?.message || err.message}`,
       );
     }
 
     const message = response.data?.choices?.[0]?.message;
-    const toolCalls = message?.tool_calls;
+    const toolCalls = isLastStep ? null : message?.tool_calls;
 
     if (!toolCalls || toolCalls.length === 0) {
       const finalText = message?.content;
       if (!finalText) {
-        throw new Error("Agent loop ended without a final answer or tool call.");
+        throw new Error(
+          "Agent loop ended without a final answer or tool call.",
+        );
       }
       return { finalText, trace };
     }
@@ -191,15 +218,29 @@ export async function runAgentToolLoop({
       tool_calls: [call],
     });
 
-    const executor = executors[name];
+    // Guard against the model calling the exact same tool with the exact
+    // same arguments repeatedly (a common way tool-calling loops stall) -
+    // return the cached result instead of re-running the side effect, so
+    // the model still gets an answer and can move on.
+    const signature = `${name}:${JSON.stringify(args)}`;
     let result;
-    try {
-      result = executor ? await executor(args) : { error: `Unknown tool "${name}".` };
-    } catch (err) {
-      result = { error: err.message || "Tool execution failed." };
+    if (calledSignatures.has(signature)) {
+      result = {
+        note: "Already called with these exact arguments earlier.",
+        repeated: true,
+      };
+    } else {
+      calledSignatures.add(signature);
+      const executor = executors[name];
+      try {
+        result = executor
+          ? await executor(args)
+          : { error: `Unknown tool "${name}".` };
+      } catch (err) {
+        result = { error: err.message || "Tool execution failed." };
+      }
+      trace.push({ tool: name, args, result });
     }
-
-    trace.push({ tool: name, args, result });
 
     messages.push({
       role: "tool",
@@ -208,7 +249,9 @@ export async function runAgentToolLoop({
     });
   }
 
-  throw new Error("Agent exceeded its maximum reasoning steps without finishing.");
+  throw new Error(
+    "Agent exceeded its maximum reasoning steps without finishing.",
+  );
 }
 
 /**
@@ -228,6 +271,6 @@ export function isValidQuizPayload(parsed, expectedCount) {
       Number.isInteger(q.correctIndex) &&
       q.correctIndex >= 0 &&
       q.correctIndex <= 3 &&
-      typeof q.explanation === "string"
+      typeof q.explanation === "string",
   );
 }
