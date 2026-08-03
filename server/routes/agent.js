@@ -4,7 +4,7 @@ import {
   callGeminiJSONWithRetry,
   languageWord,
   isValidQuizPayload,
-} from "../services/gemini.js";
+} from "../services/llm.js";
 import { searchYouTube } from "../services/youtube.js";
 import CourseProgress from "../models/CourseProgress.js";
 
@@ -16,7 +16,10 @@ function attachUserIfPresent(req, _res, next) {
   const authHeader = req.headers.authorization;
   if (authHeader && authHeader.startsWith("Bearer ")) {
     try {
-      const decoded = jwt.verify(authHeader.split(" ")[1], process.env.JWT_SECRET);
+      const decoded = jwt.verify(
+        authHeader.split(" ")[1],
+        process.env.JWT_SECRET,
+      );
       req.userId = decoded.userId;
     } catch {
       // invalid/expired token: just treat as a guest, don't fail the request
@@ -45,13 +48,20 @@ const MASTERY_THRESHOLD = 0.7; // 70%+ on the follow-up quiz counts as mastered
  * Each step is returned in `steps` so the UI can show the agent's reasoning trace.
  */
 router.post("/remediate", async (req, res) => {
-  const { topic, language = "en", wrongQuestions = [], priorConcepts = [] } = req.body;
+  const {
+    topic,
+    language = "en",
+    wrongQuestions = [],
+    priorConcepts = [],
+  } = req.body;
 
   if (!topic || topic.trim() === "") {
     return res.status(400).json({ error: "A 'topic' field is required." });
   }
   if (!Array.isArray(wrongQuestions) || wrongQuestions.length === 0) {
-    return res.status(400).json({ error: "At least one 'wrongQuestions' entry is required." });
+    return res
+      .status(400)
+      .json({ error: "At least one 'wrongQuestions' entry is required." });
   }
 
   const steps = [];
@@ -59,14 +69,14 @@ router.post("/remediate", async (req, res) => {
   try {
     // ---- STEP 1: OBSERVE ----
     steps.push(
-      `Reviewed ${wrongQuestions.length} question(s) you missed in "${topic}".`
+      `Reviewed ${wrongQuestions.length} question(s) you missed in "${topic}".`,
     );
 
     // ---- STEP 2: REASON ----
     const missedSummary = wrongQuestions
       .map(
         (q, i) =>
-          `${i + 1}. Question: ${q.question}\n   Correct answer: ${q.options?.[q.correctIndex]}\n   Your answer: ${q.options?.[q.userAnswerIndex] ?? "(skipped)"}\n   Explanation: ${q.explanation || "n/a"}`
+          `${i + 1}. Question: ${q.question}\n   Correct answer: ${q.options?.[q.correctIndex]}\n   Your answer: ${q.options?.[q.userAnswerIndex] ?? "(skipped)"}\n   Explanation: ${q.explanation || "n/a"}`,
       )
       .join("\n");
 
@@ -96,13 +106,19 @@ Respond with ONLY valid JSON (no markdown fences, no extra text) in exactly this
         p.concept.trim().length > 0 &&
         typeof p?.reason === "string" &&
         typeof p?.youtubeSearchPhrase === "string" &&
-        p.youtubeSearchPhrase.trim().length > 0
+        p.youtubeSearchPhrase.trim().length > 0,
     );
-    steps.push(`Diagnosed weak concept: "${diagnosis.concept}" — ${diagnosis.reason}`);
+    steps.push(
+      `Diagnosed weak concept: "${diagnosis.concept}" — ${diagnosis.reason}`,
+    );
 
     // ---- STEP 3: ACT (tool call #1 - YouTube search, agent-chosen query) ----
     steps.push(`Searching YouTube for: "${diagnosis.youtubeSearchPhrase}"`);
-    const videos = await searchYouTube(diagnosis.youtubeSearchPhrase, language, 3);
+    const videos = await searchYouTube(
+      diagnosis.youtubeSearchPhrase,
+      language,
+      3,
+    );
     const video = videos[0] || null;
     if (video) {
       steps.push(`Found a video: "${video.title}" by ${video.channelTitle}.`);
@@ -111,7 +127,9 @@ Respond with ONLY valid JSON (no markdown fences, no extra text) in exactly this
     }
 
     // ---- STEP 4: ACT (tool call #2 - generate a focused follow-up quiz) ----
-    steps.push(`Generating a 3-question check-up quiz on "${diagnosis.concept}".`);
+    steps.push(
+      `Generating a 3-question check-up quiz on "${diagnosis.concept}".`,
+    );
     const quizPrompt = `Create a 3-question multiple choice quiz for a beginner learning ONLY the concept "${diagnosis.concept}" (within the broader topic "${topic}").
 Write the questions, options, and explanations in ${languageWord(language)}.
 Respond with ONLY valid JSON (no markdown fences, no extra text) in exactly this shape:
@@ -125,7 +143,9 @@ Respond with ONLY valid JSON (no markdown fences, no extra text) in exactly this
     }
   ]
 }`;
-    const followUp = await callGeminiJSONWithRetry(quizPrompt, (p) => isValidQuizPayload(p, 3));
+    const followUp = await callGeminiJSONWithRetry(quizPrompt, (p) =>
+      isValidQuizPayload(p, 3),
+    );
     steps.push("Ready with a targeted check-up quiz.");
 
     res.json({
@@ -136,9 +156,13 @@ Respond with ONLY valid JSON (no markdown fences, no extra text) in exactly this
       followUpQuiz: followUp.questions,
     });
   } catch (error) {
-    console.error("Agent remediate error:", error.response?.data || error.message);
+    console.error(
+      "Agent remediate error:",
+      error.response?.data || error.message,
+    );
     res.status(500).json({
-      error: "The learning agent hit an error. Check API keys/quota, or try again.",
+      error:
+        "The learning agent hit an error. Check API keys/quota, or try again.",
     });
   }
 });
@@ -154,7 +178,12 @@ Respond with ONLY valid JSON (no markdown fences, no extra text) in exactly this
 router.post("/submit-followup", async (req, res) => {
   const { topic, concept, correctCount, totalQuestions } = req.body;
 
-  if (!topic || !concept || totalQuestions === undefined || correctCount === undefined) {
+  if (
+    !topic ||
+    !concept ||
+    totalQuestions === undefined ||
+    correctCount === undefined
+  ) {
     return res.status(400).json({
       error: "topic, concept, correctCount, and totalQuestions are required.",
     });
@@ -170,7 +199,10 @@ router.post("/submit-followup", async (req, res) => {
 
   try {
     const normalizedTopic = topic.trim().toLowerCase();
-    let course = await CourseProgress.findOne({ user: req.userId, topic: normalizedTopic });
+    let course = await CourseProgress.findOne({
+      user: req.userId,
+      topic: normalizedTopic,
+    });
     if (!course) {
       course = new CourseProgress({
         user: req.userId,
@@ -180,7 +212,7 @@ router.post("/submit-followup", async (req, res) => {
     }
 
     const existing = course.remediations.find(
-      (r) => r.concept.toLowerCase() === concept.toLowerCase()
+      (r) => r.concept.toLowerCase() === concept.toLowerCase(),
     );
     if (existing) {
       existing.attempts += 1;
@@ -193,7 +225,7 @@ router.post("/submit-followup", async (req, res) => {
     await course.save();
 
     const saved = course.remediations.find(
-      (r) => r.concept.toLowerCase() === concept.toLowerCase()
+      (r) => r.concept.toLowerCase() === concept.toLowerCase(),
     );
 
     res.json({ mastered, scorePercent, attempts: saved.attempts });

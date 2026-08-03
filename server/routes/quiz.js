@@ -3,7 +3,7 @@ import {
   callGeminiJSONWithRetry,
   languageWord,
   isValidQuizPayload,
-} from "../services/gemini.js";
+} from "../services/llm.js";
 
 const router = express.Router();
 
@@ -11,7 +11,8 @@ const ALLOWED_DIFFICULTIES = ["easy", "medium", "hard"];
 
 const DIFFICULTY_INSTRUCTIONS = {
   easy: "Keep questions at a true beginner level - basic definitions and simple recognition.",
-  medium: "Use an intermediate level - some questions should require applying a concept, not just recalling it.",
+  medium:
+    "Use an intermediate level - some questions should require applying a concept, not just recalling it.",
   hard: "Use a challenging level - include edge cases, comparisons between similar concepts, and questions that require real understanding, not just memorization.",
 };
 
@@ -39,14 +40,21 @@ function shuffleQuestionOptions(question) {
 // validates the shape (retrying once if malformed), then shuffles each
 // question's option order server-side.
 router.post("/", async (req, res) => {
-  const { topic, language = "en", numQuestions = 5, difficulty = "medium" } = req.body;
+  const {
+    topic,
+    language = "en",
+    numQuestions = 5,
+    difficulty = "medium",
+  } = req.body;
 
   if (!topic || topic.trim() === "") {
     return res.status(400).json({ error: "A 'topic' field is required." });
   }
 
   const safeNumQuestions = Math.min(Math.max(Number(numQuestions) || 5, 1), 15);
-  const safeDifficulty = ALLOWED_DIFFICULTIES.includes(difficulty) ? difficulty : "medium";
+  const safeDifficulty = ALLOWED_DIFFICULTIES.includes(difficulty)
+    ? difficulty
+    : "medium";
 
   // We instruct the model to reply with ONLY JSON so we can parse it directly.
   const prompt = `Create a ${safeNumQuestions}-question multiple choice quiz for someone learning "${topic}".
@@ -67,7 +75,7 @@ Respond with ONLY valid JSON (no markdown fences, no extra text) in exactly this
 
   try {
     const parsed = await callGeminiJSONWithRetry(prompt, (p) =>
-      isValidQuizPayload(p, safeNumQuestions)
+      isValidQuizPayload(p, safeNumQuestions),
     );
 
     const questions = parsed.questions
